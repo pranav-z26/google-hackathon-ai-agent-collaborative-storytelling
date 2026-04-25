@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Collaborative Storytelling
 
-## Getting Started
+A hackathon-ready collaborative storytelling web app built with Next.js and Firestore.
 
-First, run the development server:
+## Local development
+
+1. Copy environment variables:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Edit `.env.local` with your Firebase configuration.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+4. Open [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+## Project features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Story lobby with shared story rooms
+- Live Firestore updates for new story segments
+- Persistent storyteller display name
+- Cloud Run ready for Google Cloud deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Firebase setup
 
-## Deploy on Vercel
+1. Create a Firebase project in the Google Cloud Console.
+2. Enable Firestore in Native mode.
+3. Add a Web app and copy the Firebase config values.
+4. Paste the values into `.env.local`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy to Google Cloud Run
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Initialize your GCP project and enable APIs:
+
+```bash
+gcloud config set project YOUR_PROJECT_ID
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com firestore.googleapis.com
+```
+
+2. Build and deploy the app from the project root:
+
+```bash
+gcloud run deploy collaborative-storytelling --source . --region us-central1 --allow-unauthenticated
+```
+
+3. When prompted, select the GCP project and confirm service settings.
+
+## Notes
+
+- Keep `.env.local` out of version control.
+- Use Firestore security rules if you want to restrict access for production.
+- Cloud Run will build the container automatically from your source.
